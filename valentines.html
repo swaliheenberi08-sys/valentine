@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prashant 🩷 Valentine</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background:
+      linear-gradient(rgba(255,182,193,0.75), rgba(255,182,193,0.75)),
+      url("couple.jpg") no-repeat center center / cover;
+    font-family: "Comic Sans MS", cursive;
+    color: #7a003c;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1, h2 {
+    color: #b3005e;
+  }
+
+  p {
+    font-size: 1.3em;
+    max-width: 850px;
+    margin: 15px auto;
+  }
+
+  button {
+    padding: 14px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    background: #ff9acb;
+    color: #5a0030;
+  }
+
+  button:hover {
+    background: #ff7eb3;
+  }
+
+  .option {
+    display: block;
+    margin: 10px auto;
+    width: 260px;
+  }
+
+  footer {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    font-size: 0.9em;
+    color: #7a003c;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="start">
+  <h1>Prashant (aka Panchu) 🩷</h1>
+
+  <p>
+    Since you won’t ask, I will.  
+    Since you don’t like things like this… I still would.
+  </p>
+
+  <p>
+    So before you become my Valentine,  
+    let’s see if you actually know me 😌
+  </p>
+
+  <h2>Ready to prove your love?</h2>
+
+  <button onclick="startGame()">YES (no choice) 🩷</button>
+</div>
+
+<div id="game" style="display:none;">
+  <h1 id="question"></h1>
+  <div id="options"></div>
+</div>
+
+<div id="final" style="display:none;"></div>
+
+<footer>
+  Made with love by Swaliheen 🩷
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Who is Swaliheen’s favourite person?",
+      options: ["Prashant", "Prashant", "Prashant"],
+      correct: "Prashant"
+    },
+    {
+      q: "What is something Swaliheen cannot live without?",
+      options: ["Prashant", "Air", "Water"],
+      correct: "Prashant"
+    },
+    {
+      q: "What is Swaliheen’s favourite food?",
+      options: ["Prashant", "Pizza", "Biryani"],
+      correct: "Prashant"
+    },
+    {
+      q: "Who annoys Swaliheen the most but she still loves?",
+      options: ["Prashant", "Prashant", "Definitely Prashant"],
+      correct: "Prashant"
+    },
+    {
+      q: "Who accidentally became Swaliheen’s whole personality?",
+      options: ["Prashant", "Career", "Sleep"],
+      correct: "Prashant"
+    }
+  ];
+
+  let current = 0;
+
+  function startGame() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const q = questions[current];
+    document.getElementById("question").innerText = q.q;
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.innerText = opt;
+      btn.className = "option";
+      btn.onclick = () => nextQuestion();
+      optionsDiv.appendChild(btn);
+    });
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current < questions.length) {
+      loadQuestion();
+    } else {
+      showFinal();
+    }
+  }
+
+  function showFinal() {
+    document.getElementById("game").style.display = "none";
+    document.getElementById("final").style.display = "block";
+
+    document.getElementById("final").innerHTML = `
+      <h1>Thank You, Prashant 🩷</h1>
+
+      <p>
+        Thank you for unknowingly becoming my safe place.  
+        Thank you for existing and somehow making my life louder,
+        better, and slightly more dramatic.
+      </p>
+
+      <p>
+        I know you don’t like things like this.  
+        I know this probably made you uncomfortable.
+        And yet… here you are. Still here.
+      </p>
+
+      <p>
+        So thank you for staying.  
+        Thank you for loving me in your own quiet way.
+        Thank you for being in my life — whether you meant to or not.
+      </p>
+
+      <p>
+        Congratulations.  
+        You didn’t just pass the game.
+        You accidentally became my Valentine 🩷
+      </p>
+
+      <h2>
+        With love, sarcasm, and a little too much emotion,  
+        — Swaliheen
+      </h2>
+    `;
+  }
+</script>
+
+</body>
+</html>
